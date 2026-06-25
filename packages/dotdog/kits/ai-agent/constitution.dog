@@ -1,0 +1,9 @@
+# AI Agent Constitution
+
+## Core Rules
+
+1. Agents can only call tools that are explicitly approved.
+2. Tool calls must be recorded with input, output, status, and timestamp.
+3. Memory must be scoped to the agent and never shared without permission.
+4. Hooks run before or after tool calls and may pause or block execution.
+5. Human approval is required before irreversible or sensitive actions.

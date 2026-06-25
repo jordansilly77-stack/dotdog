@@ -1,0 +1,142 @@
+# AI Agent Data Model
+
+## Entities
+
+### Entity: Agent
+
+An autonomous worker configured to pursue goals with approved tools.
+
+```yaml
+entity: Agent
+type: entity
+properties:
+  id:
+    type: string
+    required: true
+  name:
+    type: string
+    required: true
+  role:
+    type: string
+    required: true
+  status:
+    type: enum
+    required: true
+    values: [draft, active, paused, archived]
+states: [draft, active, paused, archived]
+lifecycle: draft → active → paused → archived
+```
+
+### Entity: Tool
+
+A callable capability available to one or more agents.
+
+```yaml
+entity: Tool
+type: entity
+properties:
+  id:
+    type: string
+    required: true
+  name:
+    type: string
+    required: true
+  category:
+    type: enum
+    required: true
+    values: [search, file, browser, api, human]
+  requires_approval:
+    type: boolean
+    required: true
+states: [available, disabled, deprecated]
+lifecycle: available → disabled → deprecated
+```
+
+### Entity: Memory
+
+Durable context that an agent can retrieve during future runs.
+
+```yaml
+entity: Memory
+type: entity
+properties:
+  id:
+    type: string
+    required: true
+  agent_id:
+    type: string
+    required: true
+  summary:
+    type: string
+    required: true
+  sensitivity:
+    type: enum
+    required: true
+    values: [public, internal, private]
+states: [active, expired, deleted]
+lifecycle: active → expired → deleted
+```
+
+### Entity: Hook
+
+A rule that runs before or after an agent action.
+
+```yaml
+entity: Hook
+type: entity
+properties:
+  id:
+    type: string
+    required: true
+  name:
+    type: string
+    required: true
+  trigger:
+    type: enum
+    required: true
+    values: [before_tool_call, after_tool_call, before_memory_write, after_run]
+  action:
+    type: enum
+    required: true
+    values: [allow, block, pause, notify]
+states: [enabled, disabled]
+lifecycle: enabled → disabled
+```
+
+## Relationships
+
+### Relationship: Agent → Tool
+
+```yaml
+relationship: Agent → Tool
+verb: can_call
+cardinality: N:N
+required: true
+```
+
+### Relationship: Agent → Memory
+
+```yaml
+relationship: Agent → Memory
+verb: stores
+cardinality: 1:N
+required: false
+```
+
+### Relationship: Agent → Hook
+
+```yaml
+relationship: Agent → Hook
+verb: uses
+cardinality: 1:N
+required: false
+```
+
+### Relationship: Hook → Tool
+
+```yaml
+relationship: Hook → Tool
+verb: guards
+cardinality: N:N
+required: false
+```

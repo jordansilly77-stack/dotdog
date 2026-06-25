@@ -1,0 +1,41 @@
+# AI Agent
+
+> Autonomous agent starter. Agents receive goals, call tools, store memory, and run hooks around task execution.
+
+## Product
+
+An AI agent workspace. Operators define agents, connect approved tools, persist useful memory, and observe hook-driven execution runs.
+
+## What the User Sees
+
+### Screen: Agent Console
+
++------------------------------------------+
+|  Support Agent                 [Run]     |
+|------------------------------------------|
+|  Goal: Triage new customer tickets       |
+|  Status: Waiting for approval            |
+|                                          |
+|  Tools: search_docs, create_ticket       |
++------------------------------------------+
+
+### Screen: Run Trace
+
++------------------------------------------+
+|  Run Trace                               |
+|------------------------------------------|
+|  1. Loaded memory: refund policy         |
+|  2. Called tool: search_docs             |
+|  3. Hook: require_human_approval         |
+|                                          |
+|  Result: draft response ready            |
++------------------------------------------+
+
+## User Stories
+
+| ID | Story | Pri | Acceptance |
+|----|-------|-----|------------|
+| US-01 | Operator creates an agent | P0 | Agent appears in the console |
+| US-02 | Agent calls an approved tool | P0 | Tool call is logged in the run trace |
+| US-03 | Agent stores useful memory | P1 | Memory is available in the next run |
+| US-04 | Hook blocks unsafe action | P1 | Run pauses before the tool is executed |
